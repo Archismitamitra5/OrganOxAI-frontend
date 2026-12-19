@@ -1,14 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+:root {
+  --color-background: #F4F1EC;
+  --color-surface: #FFFFFF;
+  --color-text: #3F3B37;
+  --color-text-muted: #7A736B;
+  --color-border: #E4DED6;
+  --color-accent: #C9783F;
+  --color-accent-hover: #B96734;
+  --color-status-teal: #2A9D8F;
+  --color-status-amber: #E9A23B;
+  --color-status-red: #C8503E;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
 
 @layer base {
   * {
-    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
   }
 
   body {
-    background-color: #EDEFEE;
-    color: #41403C;
-    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
   }
 }
 
@@ -18,7 +55,7 @@
   }
   body {
     background: #ffffff !important;
-    color: #41403C !important;
+    color: var(--color-text) !important;
   }
   .a4-page {
     box-shadow: none !important;

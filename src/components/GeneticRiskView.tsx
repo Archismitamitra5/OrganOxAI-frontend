@@ -87,36 +87,36 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
   const currentConditionVariants = variantDatabase.filter(v => v.conditions.includes(conditionId));
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-[1280px] mx-auto pb-12 animate-in fade-in duration-200 font-['Roboto',sans-serif]">
+    <div className="flex flex-col gap-8 w-full max-w-[1280px] mx-auto pb-12 animate-in fade-in duration-200 font-[var(--font-sans)]">
       {/* Header Banner */}
-      <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF2EB] text-[#A65B27] border border-[#EACAB2]">
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-status-amber)]">
               Genomic Architecture
             </span>
-            <span className="text-xs text-[#6F6D68]">
-              Patient: <strong className="text-[#41403C]">{patient.name}</strong> ({patient.id})
+            <span className="text-xs text-[var(--color-text-muted)]">
+              Patient: <strong className="text-[var(--color-text)]">{patient.name}</strong> ({patient.id})
             </span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-[#41403C] tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-bold text-[var(--color-text)] tracking-tight">
             Polygenic Risk Score (PRS) &amp; Hereditary Variants
           </h1>
-          <p className="text-xs sm:text-sm text-[#6F6D68] mt-1">
-            Target Condition: <strong className="text-[#AA210F]">{conditionDetail.condition.name}</strong> • Genome Build: GRCh38 / hg38
+          <p className="text-xs sm:text-sm text-[var(--color-text-muted)] mt-1">
+            Target Condition: <strong className="text-[var(--color-text)]">{conditionDetail.condition.name}</strong> • Genome Build: GRCh38 / hg38
           </p>
         </div>
 
         {/* Condition Switcher */}
-        <div className="flex items-center gap-1.5 bg-[#EDEFEE] p-1 rounded-xl border border-[#D4D8D5]">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[var(--color-surface)] p-1 rounded-2xl border border-[var(--color-border)]">
           {(['cad', 't2d', 'alzheimers'] as ConditionId[]).map((cId) => (
             <button
               key={cId}
               onClick={() => onSelectCondition(cId)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 conditionId === cId
-                  ? 'bg-[#41403C] text-white shadow-2xs'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-white'
+                  ? 'bg-[var(--color-text)] text-white shadow-2xs'
+                  : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-background)]'
               }`}
             >
               {CONDITIONS_DATA[cId].condition.shortName}
@@ -126,28 +126,28 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
       </div>
 
       {/* Polygenic Risk Gaussian Distribution Card */}
-      <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-6 pb-4 border-b border-[#D4D8D5]">
+      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)]">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border)]">
           <div>
-            <h2 className="text-lg font-bold text-[#41403C] flex items-center gap-2">
-              <Dna className="w-5 h-5 text-[#AA210F]" />
+            <h2 className="text-lg font-bold text-[var(--color-text)] flex items-center gap-2">
+              <Dna className="w-5 h-5 text-[var(--color-accent)]" />
               <span>Population PRS Percentile Distribution</span>
             </h2>
-            <p className="text-xs text-[#6F6D68] mt-0.5">
+            <p className="text-xs text-[var(--color-text-muted)] mt-0.5">
               Calculated across 1,200,000+ single nucleotide polymorphisms (SNPs) weighted by validated GWAS effect sizes.
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold text-[#6F6D68]">Patient Rank:</span>
-            <span className="px-3 py-1 rounded-full bg-[#FDF1EF] text-[#AA210F] border border-[#F5C2BA] font-bold text-sm">
+            <span className="text-xs font-semibold text-[var(--color-text-muted)]">Patient Rank:</span>
+            <span className="px-3 py-1 rounded-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-status-red)] font-bold text-sm tabular-nums">
               {conditionDetail.condition.prsPercentile}th Percentile (High Genomic Risk)
             </span>
           </div>
         </div>
 
         {/* Visual Percentile Bell Curve Representation */}
-        <div className="bg-[#EDEFEE] border border-[#D4D8D5] rounded-2xl p-4 sm:p-6 mb-6">
-          <div className="flex justify-between items-center text-xs text-[#6F6D68] mb-2 font-mono">
+        <div className="bg-[var(--color-background)] border border-[var(--color-border)] rounded-2xl p-4 sm:p-6 mb-6">
+          <div className="flex justify-between items-center text-xs text-[var(--color-text-muted)] mb-2 font-mono">
             <span>0th (Lowest Risk)</span>
             <span>25th</span>
             <span>50th (Average)</span>
@@ -156,29 +156,29 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
           </div>
 
           {/* Graphical Percentile Track */}
-          <div className="relative h-12 bg-gradient-to-r from-[#D4D8D5] via-[#EACAB2] to-[#F5C2BA] rounded-xl overflow-hidden shadow-inner flex items-center border border-[#D4D8D5]">
+          <div className="relative h-12 bg-[var(--color-border)] rounded-xl overflow-hidden flex items-center border border-[var(--color-border)]">
             {/* Standard Distribution Guides */}
-            <div className="absolute left-[50%] top-0 bottom-0 w-0.5 bg-[#41403C]/20" />
-            <div className="absolute left-[75%] top-0 bottom-0 w-0.5 bg-[#41403C]/20" />
-            <div className="absolute left-[90%] top-0 bottom-0 w-0.5 bg-[#41403C]/20" />
+            <div className="absolute left-[50%] top-0 bottom-0 w-0.5 bg-[var(--color-text)]/20" />
+            <div className="absolute left-[75%] top-0 bottom-0 w-0.5 bg-[var(--color-text)]/20" />
+            <div className="absolute left-[90%] top-0 bottom-0 w-0.5 bg-[var(--color-text)]/20" />
 
             {/* Patient Marker Pin */}
             <div
-              className="absolute top-0 bottom-0 w-4 -ml-2 bg-[#41403C] rounded-sm shadow-xl flex items-center justify-center transition-all"
+              className="absolute top-0 bottom-0 w-4 -ml-2 bg-[var(--color-text)] rounded-sm shadow-[0_4px_16px_rgba(63,59,55,0.12)] flex items-center justify-center transition-all"
               style={{ left: `${conditionDetail.condition.prsPercentile}%` }}
             >
-              <div className="w-1.5 h-full bg-[#D08856]" />
+              <div className="w-1.5 h-full bg-[var(--color-accent)]" />
             </div>
           </div>
 
           <div className="mt-3 flex items-center justify-between text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 bg-[#41403C] rounded-xs" />
-              <span className="font-bold text-[#41403C]">
+              <span className="w-3 h-3 bg-[var(--color-text)] rounded-xs" />
+              <span className="font-bold text-[var(--color-text)] tabular-nums">
                 {patient.name}: {conditionDetail.condition.prsPercentile}th Percentile
               </span>
             </div>
-            <span className="text-[#AA210F] font-semibold">
+            <span className="text-[var(--color-status-red)] font-semibold">
               Top {100 - conditionDetail.condition.prsPercentile}% of susceptible individuals
             </span>
           </div>
@@ -186,24 +186,24 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
 
         {/* Key Genetic Insights Callout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-xl bg-[#EDEFEE] border border-[#D4D8D5]">
-            <span className="text-[11px] font-bold text-[#6F6D68] uppercase block">Lifetime Genomic Baseline</span>
-            <div className="text-xl font-bold text-[#41403C] mt-1">2.4x Multiplier</div>
-            <p className="text-xs text-[#6F6D68] mt-1">Compared to age &amp; gender matched average population baseline.</p>
+          <div className="p-4 rounded-2xl bg-[var(--color-background)] border border-[var(--color-border)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
+            <span className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase block">Lifetime Genomic Baseline</span>
+            <div className="text-xl font-bold text-[var(--color-text)] mt-1 tabular-nums">2.4x Multiplier</div>
+            <p className="text-xs text-[var(--color-text-muted)] mt-1">Compared to age &amp; gender matched average population baseline.</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#EDEFEE] border border-[#D4D8D5]">
-            <span className="text-[11px] font-bold text-[#6F6D68] uppercase block">Non-Modifiable DNA Factor</span>
-            <div className="text-xl font-bold text-[#D08856] mt-1">Fixed Inherited Core</div>
-            <p className="text-xs text-[#6F6D68] mt-1">Cannot be altered; requires compensatory biomarker optimization.</p>
+          <div className="p-4 rounded-2xl bg-[var(--color-background)] border border-[var(--color-border)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
+            <span className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase block">Non-Modifiable DNA Factor</span>
+            <div className="text-xl font-bold text-[var(--color-accent)] mt-1">Fixed Inherited Core</div>
+            <p className="text-xs text-[var(--color-text-muted)] mt-1">Cannot be altered; requires compensatory biomarker optimization.</p>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#EDEFEE] border border-[#D4D8D5]">
-            <span className="text-[11px] font-bold text-[#6F6D68] uppercase block">Family History Factor</span>
-            <div className="text-xl font-bold text-[#AA210F] mt-1">
+          <div className="p-4 rounded-2xl bg-[var(--color-background)] border border-[var(--color-border)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
+            <span className="text-[11px] font-bold text-[var(--color-text-muted)] uppercase block">Family History Factor</span>
+            <div className="text-xl font-bold text-[var(--color-status-red)] mt-1">
               {patient.familyHistory.cad ? 'Positive (CAD)' : patient.familyHistory.t2d ? 'Positive (T2D)' : 'Negative'}
             </div>
-            <p className="text-xs text-[#6F6D68] mt-1">{patient.familyHistory.earlyOnsetNotes || 'Confirmed maternal lineage prevalence'}</p>
+            <p className="text-xs text-[var(--color-text-muted)] mt-1">{patient.familyHistory.earlyOnsetNotes || 'Confirmed maternal lineage prevalence'}</p>
           </div>
         </div>
       </div>
@@ -211,16 +211,16 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
       {/* Hereditary Factors Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Hereditary Risk Factors */}
-        <div className="lg:col-span-6 bg-white border border-[#D4D8D5] rounded-2xl p-5 shadow-xs flex flex-col">
-          <div className="flex items-center gap-2.5 mb-4 border-b border-[#D4D8D5] pb-3">
-            <div className="p-2 rounded-xl bg-[#FAF2EB] text-[#A65B27] border border-[#EACAB2]">
+        <div className="lg:col-span-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col">
+          <div className="flex items-center gap-2.5 mb-4 border-b border-[var(--color-border)] pb-3">
+            <div className="p-2 rounded-xl bg-[var(--color-background)] text-[var(--color-accent)] border border-[var(--color-status-amber)]">
               <Dna className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-[16px] font-bold text-[#41403C]">
+              <h3 className="text-[16px] font-bold text-[var(--color-text)]">
                 Inherited Risk Drivers
               </h3>
-              <p className="text-[12px] text-[#6F6D68]">
+              <p className="text-[12px] text-[var(--color-text-muted)]">
                 Validated monogenic and oligogenic contributors
               </p>
             </div>
@@ -230,35 +230,35 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
             {conditionDetail.hereditaryFactors.map((factor, index) => (
               <div
                 key={index}
-                className="bg-[#EDEFEE] border border-[#D4D8D5] rounded-xl p-3.5 flex flex-col gap-2 hover:border-[#D08856] transition-colors"
+                className="bg-[var(--color-background)] border border-[var(--color-border)] rounded-2xl p-3.5 flex flex-col gap-2 hover:border-[var(--color-accent)] hover:-translate-y-0.5 transition-all"
               >
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="font-bold text-[14px] text-[#41403C]">{factor.title}</h4>
+                    <h4 className="font-bold text-[14px] text-[var(--color-text)]">{factor.title}</h4>
                     {factor.subtitle && (
-                      <span className="text-[12px] font-mono text-[#D08856] font-semibold">
+                      <span className="text-[12px] font-mono text-[var(--color-accent)] font-semibold">
                         {factor.subtitle}
                       </span>
                     )}
                   </div>
                   {factor.riskIncrease && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#FDF1EF] text-[#AA210F] border border-[#F5C2BA] text-[11px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-status-red)] text-[11px] font-bold">
                       {factor.riskIncrease}
                     </span>
                   )}
                 </div>
 
                 {factor.meterPercent !== undefined && (
-                  <div className="w-full bg-white h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-[var(--color-border)] h-1.5 rounded-full overflow-hidden">
                     <div
-                      className="bg-[#AA210F] h-full rounded-full"
+                      className="bg-[var(--color-status-red)] h-full rounded-full"
                       style={{ width: `${factor.meterPercent}%` }}
                     />
                   </div>
                 )}
 
                 {factor.details && (
-                  <p className="text-[12px] text-[#6F6D68] leading-relaxed">
+                  <p className="text-[12px] text-[var(--color-text-muted)] leading-relaxed">
                     {factor.details}
                   </p>
                 )}
@@ -268,17 +268,17 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
         </div>
 
         {/* Right Column: Specific Gene Variant Loci Explorer */}
-        <div className="lg:col-span-6 bg-white border border-[#D4D8D5] rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-2.5 mb-4 border-b border-[#D4D8D5] pb-3">
-              <div className="p-2 rounded-xl bg-[#41403C] text-white">
-                <GitBranch className="w-5 h-5 text-[#D08856]" />
+            <div className="flex items-center gap-2.5 mb-4 border-b border-[var(--color-border)] pb-3">
+              <div className="p-2 rounded-xl bg-[var(--color-text)] text-white">
+                <GitBranch className="w-5 h-5 text-[var(--color-accent)]" />
               </div>
               <div>
-                <h3 className="text-[16px] font-bold text-[#41403C]">
+                <h3 className="text-[16px] font-bold text-[var(--color-text)]">
                   Sequenced Genetic Variant Loci
                 </h3>
-                <p className="text-[12px] text-[#6F6D68]">
+                <p className="text-[12px] text-[var(--color-text-muted)]">
                   Single nucleotide polymorphisms identified via Next-Gen Sequencing
                 </p>
               </div>
@@ -289,23 +289,23 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
                 <div
                   key={i}
                   onClick={() => setSelectedVariantInfo(v.rsId)}
-                  className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
+                  className={`p-3 rounded-2xl border text-left cursor-pointer transition-all hover:-translate-y-0.5 ${
                     selectedVariantInfo === v.rsId
-                      ? 'bg-[#FAF2EB] border-[#D08856] ring-1 ring-[#D08856] shadow-2xs'
-                      : 'bg-[#EDEFEE] border-[#D4D8D5] hover:border-[#D08856]'
+                      ? 'bg-[var(--color-background)] border-[var(--color-accent)] ring-1 ring-[var(--color-accent)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]'
+                      : 'bg-[var(--color-background)] border-[var(--color-border)] hover:border-[var(--color-accent)]'
                   }`}
                 >
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-xs text-[#41403C] font-mono">{v.gene}</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 bg-white border border-[#D4D8D5] rounded-full text-[#6F6D68]">
+                    <span className="font-bold text-xs text-[var(--color-text)] font-mono">{v.gene}</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full text-[var(--color-text-muted)]">
                       {v.rsId}
                     </span>
                   </div>
                   <div className="mt-1 flex items-center justify-between text-[11px]">
-                    <span className="text-[#41403C] font-semibold">Allele: {v.riskAllele}</span>
-                    <span className="text-[#AA210F] font-bold">{v.impact}</span>
+                    <span className="text-[var(--color-text)] font-semibold">Allele: {v.riskAllele}</span>
+                    <span className="text-[var(--color-status-red)] font-bold">{v.impact}</span>
                   </div>
-                  <p className="text-[11px] text-[#6F6D68] mt-1.5 leading-relaxed">
+                  <p className="text-[11px] text-[var(--color-text-muted)] mt-1.5 leading-relaxed">
                     {v.mechanism}
                   </p>
                 </div>
@@ -313,16 +313,16 @@ export const GeneticRiskView: React.FC<GeneticRiskViewProps> = ({
             </div>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#D4D8D5] flex items-center justify-between">
-            <span className="text-xs text-[#6F6D68]">
+          <div className="mt-5 pt-4 border-t border-[var(--color-border)] flex items-center justify-between">
+            <span className="text-xs text-[var(--color-text-muted)]">
               Want dedicated genetic counseling for familial inheritance?
             </span>
             <button
               onClick={onReferral}
-              className="px-3.5 py-2 bg-[#41403C] hover:bg-[#2F2E2B] text-white text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer"
+              className="px-3.5 py-2 bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] hover:-translate-y-0.5 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 shadow-[0_4px_16px_rgba(63,59,55,0.06)] cursor-pointer"
             >
               <span>Refer to Geneticist</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#D08856]" />
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
             </button>
           </div>
         </div>
