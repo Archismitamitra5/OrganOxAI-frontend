@@ -23,6 +23,7 @@ import { ReferralModal } from './components/ReferralModal';
 import { NotificationDrawer, ClinicalNotification } from './components/NotificationDrawer';
 import { InfoModal } from './components/InfoModal';
 import { ModelTestingDashboard } from './components/ModelTestingDashboard';
+import { FadeOnScroll } from './components/FadeOnScroll';
 import { CheckCircle2 } from 'lucide-react';
 
 const TAB_PATHS: Record<ActiveTab, string> = {
@@ -165,7 +166,7 @@ export default function App() {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   if (location.pathname === '/model-testing') {
-    return <ModelTestingDashboard onExit={() => navigate('/')} />;
+    return <ModelTestingDashboard onExit={() => window.history.length > 1 ? navigate(-1) : navigate('/')} />;
   }
 
   if (!currentUser) {
@@ -229,66 +230,68 @@ export default function App() {
           />
 
           <main className="flex-1 md:pl-72 px-4 sm:px-6 md:px-8 py-6 pb-24 md:pb-12 w-full overflow-x-hidden">
-            {activeTab === 'overview' && (
-              <OverviewView
-                patient={patient}
-                conditionId={selectedCondition}
-                onSelectCondition={setSelectedCondition}
-                onNavigateTab={setActiveTab}
-                onOrderTests={handleOrderTestTrigger}
-                onReferral={() => setIsReferralOpen(true)}
-                onExportReport={() => setActiveTab('reports')}
-                currentUser={currentUser}
-              />
-            )}
+            <FadeOnScroll key={activeTab}>
+              {activeTab === 'overview' && (
+                <OverviewView
+                  patient={patient}
+                  conditionId={selectedCondition}
+                  onSelectCondition={setSelectedCondition}
+                  onNavigateTab={setActiveTab}
+                  onOrderTests={handleOrderTestTrigger}
+                  onReferral={() => setIsReferralOpen(true)}
+                  onExportReport={() => setActiveTab('reports')}
+                  currentUser={currentUser}
+                />
+              )}
 
-            {activeTab === 'genetic' && (
-              <GeneticRiskView
-                patient={patient}
-                conditionId={selectedCondition}
-                onSelectCondition={setSelectedCondition}
-                onReferral={() => setIsReferralOpen(true)}
-                currentUser={currentUser}
-              />
-            )}
+              {activeTab === 'genetic' && (
+                <GeneticRiskView
+                  patient={patient}
+                  conditionId={selectedCondition}
+                  onSelectCondition={setSelectedCondition}
+                  onReferral={() => setIsReferralOpen(true)}
+                  currentUser={currentUser}
+                />
+              )}
 
-            {activeTab === 'modifiable' && (
-              <ModifiableFactorsView
-                patient={patient}
-                conditionId={selectedCondition}
-                onSelectCondition={setSelectedCondition}
-                onNavigateToDataInput={() => setActiveTab('input')}
-                onOrderTests={handleOrderTestTrigger}
-                currentUser={currentUser}
-              />
-            )}
+              {activeTab === 'modifiable' && (
+                <ModifiableFactorsView
+                  patient={patient}
+                  conditionId={selectedCondition}
+                  onSelectCondition={setSelectedCondition}
+                  onNavigateToDataInput={() => setActiveTab('input')}
+                  onOrderTests={handleOrderTestTrigger}
+                  currentUser={currentUser}
+                />
+              )}
 
-            {activeTab === 'prevention' && (
-              <PreventionMatrixView
-                patient={patient}
-                conditionId={selectedCondition}
-                onSelectCondition={setSelectedCondition}
-                onExportReport={() => setActiveTab('reports')}
-                currentUser={currentUser}
-              />
-            )}
+              {activeTab === 'prevention' && (
+                <PreventionMatrixView
+                  patient={patient}
+                  conditionId={selectedCondition}
+                  onSelectCondition={setSelectedCondition}
+                  onExportReport={() => setActiveTab('reports')}
+                  currentUser={currentUser}
+                />
+              )}
 
-            {activeTab === 'drug-testing' && (
-              <DrugTestingResultsView
-                patient={patient}
-                currentUser={currentUser}
-                onOrderTest={handleOrderTestTrigger}
-                onNavigateToDataInput={() => setActiveTab('input')}
-              />
-            )}
+              {activeTab === 'drug-testing' && (
+                <DrugTestingResultsView
+                  patient={patient}
+                  currentUser={currentUser}
+                  onOrderTest={handleOrderTestTrigger}
+                  onNavigateToDataInput={() => setActiveTab('input')}
+                />
+              )}
 
-            {activeTab === 'input' && (
-              <ClinicalDataInput
-                patient={patient}
-                onUpdatePatient={handleUpdatePatient}
-                onNavigateToOverview={() => setActiveTab('overview')}
-              />
-            )}
+              {activeTab === 'input' && (
+                <ClinicalDataInput
+                  patient={patient}
+                  onUpdatePatient={handleUpdatePatient}
+                  onNavigateToOverview={() => setActiveTab('overview')}
+                />
+              )}
+            </FadeOnScroll>
           </main>
         </div>
       )}
