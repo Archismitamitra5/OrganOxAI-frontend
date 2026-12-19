@@ -1,0 +1,5904 @@
+{
+  "modelType": "XGBoost binary liver-disease classifier",
+  "task": "Extended liver-disease screening classification",
+  "sourceDataset": "extended_liver_mean_imputed_deduplicated.csv",
+  "datasetRows": 19119,
+  "duplicatesRemoved": 11572,
+  "overlapRowsExcluded": 0,
+  "developmentRows": 19119,
+  "trainingRows": 16251,
+  "testRows": 2868,
+  "trainingPercent": 85,
+  "testPercent": 15,
+  "classes": [
+    "No liver disease label",
+    "Liver disease label"
+  ],
+  "classCount": 2,
+  "positiveClass": "Liver disease label",
+  "featureColumns": [
+    "age",
+    "totalBilirubin",
+    "directBilirubin",
+    "alkalinePhosphatase",
+    "alanineAminotransferase",
+    "aspartateAminotransferase",
+    "totalProteins",
+    "albumin",
+    "albuminGlobulinRatio",
+    "indirectBilirubin",
+    "globulin",
+    "astAltRatio",
+    "albuminProteinFraction",
+    "gender_female",
+    "gender_male"
+  ],
+  "decisionThreshold": 0.66,
+  "baseScore": 0.5,
+  "trees": [
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 43,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00503939902
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0434067845
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0157142859
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0801018253
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00166640989
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0445127226
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0135209812
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.076423727
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00301441527
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0406354629
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 27,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0150615713
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0717165321
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 65,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00867805723
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0533072166
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0135853617
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0700609908
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0389979146
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00966141094
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0678376406
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 48,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506620109,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0253144708
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00498119881
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 184,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00851448812
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0658941269
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000526377873
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0334566459
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 27,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00924012158
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0621346906
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 75,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00609114859
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0446913391
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 27,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00741105387
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0602176152
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -1.98440448e-05
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0343431942
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0059965807
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0602759309
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 48,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506620109,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0202708319
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00687683513
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 184,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00478414353
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0572323278
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00147931161
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0310185384
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 2.65895534,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0116028413
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0569001548
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 58,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.815767348,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0019217378
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0329418927
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 183,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00977250095
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0569164567
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.10000002,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000468722312
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0308336001
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalBilirubin",
+          "split_condition": 2.0999999,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00554665504
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.058459647
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 75,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00205727248
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0377029367
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.300000012,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00404784968
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0482755341
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0212846044
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00681488542
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 2.65895534,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00613427116
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0506614111
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 48,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506620109,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0172803309
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0102145365
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 184,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00213920884
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0495760255
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.20000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000627456
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0257120579
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0567653067
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0158961993
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 33,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0193995759
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0118695507
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalBilirubin",
+          "split_condition": 2.79999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0236075353
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0561698042
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 58,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506620109,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0173235238
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0079735918
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.485294104,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0552607439
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.020728454
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 33,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0232704598
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0118628601
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0218733996
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0542923696
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.29999995,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 65,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0017385789
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.034978576
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 33,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0133920535
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0530818067
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.29999995,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0169424955
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00573108532
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 181,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00971684884
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.05022965
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.10000002,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0033517282
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.04168633
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0495181307
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0128649026
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 33,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506620109,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0110947415
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0176842045
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0189576838
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0501750521
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0191951841
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00945256185
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 113,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0202695858
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0501039736
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 33,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0207655784
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00812664255
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0167282689
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0483005792
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.000409491127
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.042898491
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0381599776
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00249895919
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 212,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0121193407
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0133097162
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0189333763
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0440776162
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 212,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 20,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0242197216
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00738066155
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalBilirubin",
+          "split_condition": 0.899999976,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00659216894
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0346394442
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 48,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 15,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0334495082
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00518286647
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 184,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00539884716
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0380328335
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.20000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 512,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00155038841
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.042178601
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0442031287
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00818557572
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0175420102
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.011968716
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0497398488
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 48,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 15,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0308163892
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00373425893
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 184,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00355374371
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0360265039
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 33,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0217808019
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00650720019
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0127827646
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0440997593
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.29999995,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000541615533
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0358249806
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 630,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0397494249
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0156257078
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0106283864
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 3.5151515,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0462265089
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00648675347
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 3.4000001,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000623735192
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0347912908
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 33,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00584389223
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0439228937
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albuminProteinFraction",
+      "split_condition": 0.506849289,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.899999976,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00880853366
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0392106585
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 149,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0124403061
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0404504389
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.29999995,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 512,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000379175268
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0388984457
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 33,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00503203832
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0413968787
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0129063698
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0119973999
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0459610373
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00705386838
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 3.4000001,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.510204077,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0113588003
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0087627396
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 614,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0452470891
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00260714442
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 113,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00690488517
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0193783119
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 3.70833325,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0424487554
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.10000002,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 512,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.000809694931
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0373669751
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.037093088
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0200186241
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00442614174
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 113,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0106569156
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0394006148
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0117589599
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0115502262
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00260373228
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0422961377
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0104362061
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0097519448
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 7.9000001,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0413591936
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.000229530298
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0310932081
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0438794643
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0476777777
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00494921347
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0433384292
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0479030795
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00492211943
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0425964892
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 1.20000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 512,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00197019102
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0355490521
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 65,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00702875992
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0372782238
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0485229865
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0029956128
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0400983542
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.0106868269
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0477059893
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0038093247
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0414280817
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00605370291
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0165482517
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00409014709
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0383387543
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00918341242
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00662771612
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.040940769
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0205239076
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00429156935
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 3.79999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0231090896
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.000717269664
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00066190178
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0282175299
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0401100889
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00825320464
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00923737511
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0377720185
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00931715034
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "totalBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00107156101
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0285387374
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 6.19999981,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.000587660877
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0291861892
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00834100973
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0111519946
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00446220068
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0372209661
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 212,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 20,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.021906063
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00175488775
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 4,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0069657783
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0296439771
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0439376943
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00249741762
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.038750302
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00398668228
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0149850771
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0381513014
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00199764129
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0246897694
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0375692062
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00157254504
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0250303727
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.036967963
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "indirectBilirubin",
+      "split_condition": 0.815767348,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 15,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0254875068
+            },
+            {
+              "nodeid": 4,
+              "leaf": 3.75665732e-05
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 2.65895534,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00796289742
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0218139496
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00688376231
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0103331013
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 309,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0396908
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.000700410455
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0442602895
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 212,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00176864734
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0140322596
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 3.89432573,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00307844882
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0144515922
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0362915546
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0433887988
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 1.29999995,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000317640603
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.022632122
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0413391106
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.000760044146
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00497843325
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0335134342
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0407170728
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00140200509
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0348246358
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 3.89432573,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00462504709
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0133772865
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 309,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0387353748
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.000338755897
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00251867296
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0228249338
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.034960594
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 135,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0229890831
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00178071798
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0342515036
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0400456078
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.473684222,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0138592245
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00216236874
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.038348645
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00119337707
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0337442905
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 202,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 30,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0149914594
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00381122949
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 6.19999981,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00194443541
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0166335311
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 4.0999999,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 135,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0302457046
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00192810537
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 8,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0274769571
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00442103529
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 3.85895538,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00395998498
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0134975528
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 309,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0374146327
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0128193665
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00379900122
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0330317765
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.506849289,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00608349638
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0087902844
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.01087962
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0326796994
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 4.0999999,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00244194572
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0304187685
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminGlobulinRatio",
+          "split_condition": 1.34000003,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0246263351
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00456882035
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 135,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0199961923
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00210561976
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0321003459
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.020607179
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00365449651
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.570539415,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0137811648
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0147472611
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0387971327
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.473684222,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0117804697
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00173737726
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0367515162
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.473684222,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.012307548
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00125015958
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 4.0999999,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 93,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00131208007
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.030233806
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 8.60000038,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0204377342
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0189760234
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0108962255
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00411266042
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0311062522
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0361358486
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.473684222,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0121244257
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00162889587
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 2.71576738,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00147145358
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0255099125
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0303664841
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0359637104
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.509803951,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00744377077
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00523733487
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.576923072,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00403116271
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0169685017
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00829156023
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0296466351
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 80.5987625,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000163747551
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0262328833
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 7.9000001,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0289662816
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00538552366
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 12,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0350641087
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.000277041312
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0298161544
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 15,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 2.13559318,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.033012908
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0118186688
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 17,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0257107653
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.000396978488
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0338017307
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00500654243
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0115047107
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00963487849
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00574228773
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 3.5151515,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.027571205
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00263478747
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.033687979
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 3.89432573,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.000905244728
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0145260338
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0108156297
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00435170997
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0293716677
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00876564067
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00442139246
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0286731366
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 15,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 27,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0302638393
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00987907592
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 17,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0247448124
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00036954254
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.576923072,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00271690823
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0139619634
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0283015855
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00903822761
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00451232446
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0279147122
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 212,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 27,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0143026728
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00251875259
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 4.19999981,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00333091361
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.031717401
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 4.0999999,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminGlobulinRatio",
+          "split_condition": 0.930000007,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00544478372
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0107250707
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 8,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0228515472
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0047324202
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 57,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00120504131
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.018547833
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 49,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00962256454
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0285461433
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "astAltRatio",
+      "split_condition": 0.570539415,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 44,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0278452635
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00223644637
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0196065512
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00201616157
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "aspartateAminotransferase",
+      "split_condition": 138,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminGlobulinRatio",
+          "split_condition": 1.34000003,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00386732444
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0138165792
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 3.5151515,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0265713669
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00253864052
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "globulin",
+      "split_condition": 3.89432573,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminGlobulinRatio",
+          "split_condition": 0.959999979,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0115741463
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00313145295
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.815767348,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00310073118
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0269702803
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0317720622
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.570539415,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0192114823
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00388934766
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "totalBilirubin",
+      "split_condition": 1.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 135,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0207525268
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.00561510865
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 6.19999981,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.00577843655
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0224570092
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.031105224
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.570539415,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.018874608
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00324564357
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0196509901
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00104702718
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.468354434,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0208774935
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 664,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 406,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000687828113
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0234584715
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0265208464
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "directBilirubin",
+      "split_condition": 3.70000005,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 2.71576738,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000855343416
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0300201271
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0266598463
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 4.0999999,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 135,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.0274389926
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00045774295
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "totalProteins",
+          "split_condition": 8.60000038,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0185177382
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0195881408
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albuminProteinFraction",
+      "split_condition": 0.576923072,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.551282048,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00214031478
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0287787523
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.633802831,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0243266281
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.0213502031
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 664,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 406,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000249339471
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0258680265
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0263030268
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 93,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 80.5987625,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.000841610716
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0275476482
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 309,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0327920169
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00136836374
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.0303292312
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "directBilirubin",
+          "split_condition": 0.699999988,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00150241237
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0123440251
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "albumin",
+      "split_condition": 3.5,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminGlobulinRatio",
+          "split_condition": 0.959999979,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00279054325
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0213525239
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0138486568
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.0148963584
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 135,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alanineAminotransferase",
+          "split_condition": 22,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0146232471
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0355950631
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 167,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0174128599
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.00268798391
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 34,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.515767395,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0189407375
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.00274973805
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 1.72727275,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0023515909
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0264222622
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alkalinePhosphatase",
+      "split_condition": 212,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "indirectBilirubin",
+          "split_condition": 0.684362769,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00163871259
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0155842155
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 4.19999981,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.00236175489
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0297151338
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 12,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "leaf": -0.029545892
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "albumin",
+          "split_condition": 4.0999999,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0.00367297162
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0107309874
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "alanineAminotransferase",
+      "split_condition": 189,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 664,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00170164893
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0236723684
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "leaf": 0.0263974871
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "globulin",
+      "split_condition": 3.89432573,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.576923072,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.00573312584
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.0119398357
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "alkalinePhosphatase",
+          "split_condition": 300,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0179494508
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.0071888282
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "astAltRatio",
+      "split_condition": 0.833333313,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "albuminProteinFraction",
+          "split_condition": 0.492753625,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.0116923815
+            },
+            {
+              "nodeid": 4,
+              "leaf": 0.023187615
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.879999995,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": -0.0339812711
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "astAltRatio",
+      "split_condition": 0.570539415,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "totalBilirubin",
+          "split_condition": 1,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": 0
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0351257883
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "astAltRatio",
+          "split_condition": 0.833333313,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0.0179682225
+            },
+            {
+              "nodeid": 6,
+              "leaf": -0.00160863029
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeid": 0,
+      "depth": 0,
+      "split": "globulin",
+      "split_condition": 3.89432573,
+      "yes": 1,
+      "no": 2,
+      "missing": 2,
+      "children": [
+        {
+          "nodeid": 1,
+          "depth": 1,
+          "split": "globulin",
+          "split_condition": 3.79999995,
+          "yes": 3,
+          "no": 4,
+          "missing": 4,
+          "children": [
+            {
+              "nodeid": 3,
+              "leaf": -0.000978429569
+            },
+            {
+              "nodeid": 4,
+              "leaf": -0.0288877022
+            }
+          ]
+        },
+        {
+          "nodeid": 2,
+          "depth": 1,
+          "split": "aspartateAminotransferase",
+          "split_condition": 41,
+          "yes": 5,
+          "no": 6,
+          "missing": 6,
+          "children": [
+            {
+              "nodeid": 5,
+              "leaf": 0
+            },
+            {
+              "nodeid": 6,
+              "leaf": 0.0236291792
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "nativeModel": "liver-xgboost-native.ubj",
+  "shapOutputSpace": "raw_margin_log_odds",
+  "globalExplanation": [
+    {
+      "feature": "directBilirubin",
+      "meanAbsoluteShap": 0.31914437,
+      "gain": 107.7293396
+    },
+    {
+      "feature": "alanineAminotransferase",
+      "meanAbsoluteShap": 0.2291989,
+      "gain": 74.54801941
+    },
+    {
+      "feature": "aspartateAminotransferase",
+      "meanAbsoluteShap": 0.21884464,
+      "gain": 147.3306427
+    },
+    {
+      "feature": "albuminProteinFraction",
+      "meanAbsoluteShap": 0.20108408,
+      "gain": 84.50908661
+    },
+    {
+      "feature": "alkalinePhosphatase",
+      "meanAbsoluteShap": 0.17557418,
+      "gain": 101.08087158
+    },
+    {
+      "feature": "totalBilirubin",
+      "meanAbsoluteShap": 0.15991643,
+      "gain": 352.85168457
+    },
+    {
+      "feature": "indirectBilirubin",
+      "meanAbsoluteShap": 0.11454315,
+      "gain": 175.4221344
+    },
+    {
+      "feature": "albumin",
+      "meanAbsoluteShap": 0.05552827,
+      "gain": 44.63672638
+    },
+    {
+      "feature": "globulin",
+      "meanAbsoluteShap": 0.05040027,
+      "gain": 41.27882004
+    },
+    {
+      "feature": "astAltRatio",
+      "meanAbsoluteShap": 0.04133482,
+      "gain": 38.93193436
+    },
+    {
+      "feature": "albuminGlobulinRatio",
+      "meanAbsoluteShap": 0.02055071,
+      "gain": 46.95523834
+    },
+    {
+      "feature": "totalProteins",
+      "meanAbsoluteShap": 0.0147903,
+      "gain": 35.56588364
+    },
+    {
+      "feature": "age",
+      "meanAbsoluteShap": 0.0,
+      "gain": 0.0
+    },
+    {
+      "feature": "gender_female",
+      "meanAbsoluteShap": 0.0,
+      "gain": 0.0
+    },
+    {
+      "feature": "gender_male",
+      "meanAbsoluteShap": 0.0,
+      "gain": 0.0
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.7319,
+    "balancedAccuracy": 0.75,
+    "f1": 0.7899,
+    "precision": 0.8942,
+    "sensitivity": 0.7074,
+    "specificity": 0.7925,
+    "rocAuc": 0.8327
+  },
+  "trainingMetrics": {
+    "accuracy": 0.7297,
+    "balancedAccuracy": 0.7483,
+    "f1": 0.788,
+    "precision": 0.8938,
+    "sensitivity": 0.7045,
+    "specificity": 0.7921,
+    "rocAuc": 0.8293
+  },
+  "hyperparameters": {
+    "subsample": 0.8,
+    "reg_lambda": 40.0,
+    "reg_alpha": 6.0,
+    "n_estimators": 130,
+    "min_child_weight": 20,
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "gamma": 3.0,
+    "colsample_bytree": 0.8
+  },
+  "selection": "Five-fold stratified randomized search restricted to shallow, strongly regularized trees, with out-of-fold threshold selection. All 19,119 cleaned rows participate in the 85/15 development split; only fully identical duplicates were removed during dataset cleaning."
+}

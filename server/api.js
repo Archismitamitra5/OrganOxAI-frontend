@@ -1,23 +1,23 @@
 import express from 'express';
-import { predict } from './model.js';
-import { predictXgboost, xgboostMetadata } from './xgboost-model.js';
+import { encodeLiverInput, predictLiverXgboost, liverXgboostMetadata } from './liver-xgboost-model.js';
+import { createLlmExplanationContext, liverShapService } from './xai/liver-shap-service.js';
 
 const TRANSCRIPT_WORD_LIMIT = 120;
+const LIVER_TRANSCRIPT_INSTRUCTIONS = `Write a practical liver-risk assessment of no more than ${TRANSCRIPT_WORD_LIMIT} words for the patient. Use the selected ILPD screening label, its score, and the supplied laboratory measurements together. When stating why the model selected its label, cite only the supplied TreeSHAP contributors; never invent or substitute model-driving factors. SHAP values are raw-margin influences, not probability changes or medical causes. The score is classifier confidence, not disease severity; assess concern as low, moderate, or high from the overall measurement pattern and state that distinction clearly. Identify concerning bilirubin, ALT, AST, alkaline-phosphatase, protein, albumin, or A/G-ratio measurements without inventing reference ranges, symptoms, history, or a specific liver diagnosis.
 
-const CLINICAL_FIELDS = [
+Give concrete next steps proportionate to concern: when to arrange a clinician review and repeat liver testing; avoiding alcohol; avoiding unnecessary acetaminophen, herbal products, or supplements until reviewed; maintaining hydration, balanced nutrition, and a healthy weight; and discussing every medication change with a clinician. Never tell the patient to stop prescribed medication independently. Mention emergency assessment only for red-flag symptoms such as confusion, fainting, vomiting blood, black stools, severe abdominal pain, or rapidly worsening jaundice. End by saying this is screening guidance, not a diagnosis.`;
+
+const LIVER_FIELDS = [
   ['age', 'Age', 'years'],
   ['gender', 'Gender', ''],
-  ['glucose', 'Glucose', 'mg/dL'],
-  ['bloodPressure', 'Systolic blood pressure', 'mmHg'],
-  ['bmi', 'BMI', 'kg/m²'],
-  ['oxygenSaturation', 'Oxygen saturation', '%'],
-  ['lengthOfStay', 'Length of stay', 'days'],
-  ['cholesterol', 'Total cholesterol', 'mg/dL'],
-  ['triglycerides', 'Triglycerides', 'mg/dL'],
-  ['stressLevel', 'Stress level', 'score'],
-  ['sleepHours', 'Sleep duration', 'hours'],
-  ['smoking', 'Smoking', '0=no, 1=yes'],
-  ['alcohol', 'Alcohol use', '0=no, 1=yes'],
+  ['totalBilirubin', 'Total bilirubin', 'mg/dL'],
+  ['directBilirubin', 'Direct bilirubin', 'mg/dL'],
+  ['alkalinePhosphatase', 'Alkaline phosphatase', 'U/L'],
+  ['alanineAminotransferase', 'Alanine aminotransferase (ALT)', 'U/L'],
+  ['aspartateAminotransferase', 'Aspartate aminotransferase (AST)', 'U/L'],
+  ['totalProteins', 'Total proteins', 'g/dL'],
+  ['albumin', 'Albumin', 'g/dL'],
+  ['albuminGlobulinRatio', 'Albumin/globulin ratio', 'ratio'],
 ];
 
 function capWords(text, limit = TRANSCRIPT_WORD_LIMIT) {
@@ -36,13 +36,13 @@ function extractOutputText(response) {
 }
 
 function summarizeClinicalInputs(input) {
-  return CLINICAL_FIELDS
+  return LIVER_FIELDS
     .filter(([key]) => input[key] !== undefined)
     .map(([key, label, unit]) => `${label}: ${input[key]}${unit ? ` ${unit}` : ''}`)
     .join(', ');
 }
 
-async function createAiTranscript(scores, input, enabled) {
+async function createAiTranscript(prediction, input, explanation, enabled) {
   if (!enabled) {
     return {
       aiTranscript: 'AI interpretation is disabled for this test run.',
@@ -57,8 +57,11 @@ async function createAiTranscript(scores, input, enabled) {
     };
   }
 
-  const scoreSummary = scores.map(item => `${item.name}: ${item.score}%`).join(', ');
+  const scoreSummary = prediction.scores.map(item => `${item.name}: ${item.score}%`).join(', ');
   const clinicalSummary = summarizeClinicalInputs(input);
+  const explanationContext = explanation.status === 'available'
+    ? JSON.stringify(createLlmExplanationContext(prediction, explanation))
+    : 'SHAP explanation unavailable; do not claim which features drove the model.';
 
   try {
     const apiResponse = await fetch('https://api.openai.com/v1/responses', {
@@ -72,8 +75,8 @@ async function createAiTranscript(scores, input, enabled) {
         store: false,
         max_output_tokens: 300,
         text: { verbosity: 'low' },
-        instructions: `Write one plain-language clinical-risk explanation of no more than ${TRANSCRIPT_WORD_LIMIT} words. Do not merely repeat or narrate the classifier scores. Explain the main health issue suggested by the leading label, identify which supplied measurements appear concerning, and briefly describe possible complications if those abnormalities are persistent or unmanaged. State a cautious overall concern level (low, moderate, or high) based on the measurements, not the classifier percentage. Clearly say this is screening support, not a diagnosis. Do not prescribe medication or claim clinical validation. Recommend routine, prompt, or urgent professional assessment proportionately; flag emergency care only for genuinely dangerous supplied measurements.`,
-        input: `Model: ${input.model || 'gaussian-naive-bayes'}\nClinical measurements: ${clinicalSummary}\nClassifier label scores: ${scoreSummary}`,
+        instructions: LIVER_TRANSCRIPT_INSTRUCTIONS,
+        input: `Model: ${input.model || 'xgboost-liver-ilpd'}\nSelected screening label: ${prediction.prediction}\nClassifier label scores: ${scoreSummary}\nClinical measurements: ${clinicalSummary}\nTreeSHAP explanation (source of truth for model reasoning): ${explanationContext}`,
       }),
       signal: AbortSignal.timeout(20000),
     });
@@ -101,9 +104,9 @@ export function createApiRouter({ enableAi = true } = {}) {
   router.get('/health', (_request, response) => {
     response.set('Cache-Control', 'no-store').json({
       status: 'ok',
-      model: 'gaussian-naive-bayes',
-      models: ['gaussian-naive-bayes', 'xgboost-healthcare-risk'],
-      xgboost: xgboostMetadata,
+      model: 'xgboost-liver-ilpd',
+      models: ['xgboost-liver-ilpd'],
+      liverXgboost: liverXgboostMetadata,
       dashboard: '/model-testing',
       aiTranscript: enableAi && Boolean(process.env.OPENAI_API_KEY),
     });
@@ -111,11 +114,23 @@ export function createApiRouter({ enableAi = true } = {}) {
 
   router.post('/predict', async (request, response) => {
     try {
-      const prediction = request.body.model === 'xgboost-healthcare-risk'
-        ? predictXgboost(request.body)
-        : predict(request.body);
-      const transcript = await createAiTranscript(prediction.scores, request.body, enableAi);
-      response.set('Cache-Control', 'no-store').json({ ...prediction, ...transcript });
+      if (request.body.model && request.body.model !== 'xgboost-liver-ilpd') {
+        throw new Error('Only the xgboost-liver-ilpd model is active.');
+      }
+      const features = encodeLiverInput(request.body);
+      const prediction = predictLiverXgboost(request.body);
+      const explanation = await liverShapService.explain(features, 5);
+      if (explanation.status === 'available') {
+        const javascriptScore = prediction.scores.find(item => item.name === 'Liver disease label')?.score / 100;
+        if (Math.abs(explanation.modelScore - javascriptScore) > 0.011) {
+          console.error('SHAP native-model score differs from the JavaScript model score.');
+          explanation.status = 'unavailable';
+          explanation.error = 'Model consistency check failed.';
+          explanation.contributors = [];
+        }
+      }
+      const transcript = await createAiTranscript(prediction, request.body, explanation, enableAi);
+      response.set('Cache-Control', 'no-store').json({ ...prediction, explanation, ...transcript });
     } catch (error) {
       response.status(400).json({
         error: error instanceof Error ? error.message : 'Unable to calculate scores.',

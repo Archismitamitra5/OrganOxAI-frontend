@@ -10,26 +10,22 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-type Gender = 'female' | 'male' | 'other';
-
-interface ModelInput {
+interface LiverInput {
   age: number;
-  gender: Gender;
-  glucose: number;
-  bloodPressure: number;
-  bmi: number;
-  oxygenSaturation: number;
-  lengthOfStay: number;
-  cholesterol: number;
-  triglycerides: number;
-  stressLevel: number;
-  sleepHours: number;
-  smoking: 0 | 1;
-  alcohol: 0 | 1;
+  gender: 'female' | 'male';
+  totalBilirubin: number;
+  directBilirubin: number;
+  alkalinePhosphatase: number;
+  alanineAminotransferase: number;
+  aspartateAminotransferase: number;
+  totalProteins: number;
+  albumin: number;
+  albuminGlobulinRatio: number;
 }
 
 interface PredictionResponse {
   scores: Array<{ name: string; score: number }>;
+  prediction: 'Liver disease label' | 'No liver disease label';
   model: {
     type: string;
     trainingRows: number;
@@ -38,64 +34,61 @@ interface PredictionResponse {
     testRows?: number;
     trainingPercent?: number;
     testPercent?: number;
-    metrics?: { accuracy: number; macroF1: number; weightedF1: number };
+    decisionThreshold?: number;
+    metrics?: { accuracy: number; macroF1?: number; weightedF1?: number; balancedAccuracy?: number; sensitivity?: number; specificity?: number; rocAuc?: number };
   };
   disclaimer: string;
   aiTranscript: string;
   aiTranscriptStatus: 'generated' | 'not_configured' | 'unavailable' | 'disabled';
+  explanation: {
+    status: 'available' | 'unavailable';
+    outputSpace?: 'raw_margin_log_odds';
+    baseValue?: number;
+    modelScore?: number;
+    note?: string;
+    error?: string;
+    contributors: Array<{
+      feature: string;
+      displayName: string;
+      value: number;
+      shapValue: number;
+      direction: 'increases_prediction' | 'decreases_prediction';
+    }>;
+  };
 }
 
-const SAMPLE_PROFILES: Array<{ name: string; description: string; values: ModelInput }> = [
+const LIVER_PROFILES: Array<{ name: string; description: string; values: LiverInput }> = [
   {
-    name: 'Baseline',
-    description: 'Lower-risk synthetic profile',
-    values: { age: 36, gender: 'female', glucose: 94, bloodPressure: 118, bmi: 22.4, oxygenSaturation: 98, lengthOfStay: 0, cholesterol: 174, triglycerides: 98, stressLevel: 4, sleepHours: 7.5, smoking: 0, alcohol: 0 },
+    name: 'Lower markers',
+    description: 'Synthetic lower-range laboratory profile',
+    values: { age: 36, gender: 'female', totalBilirubin: 0.7, directBilirubin: 0.2, alkalinePhosphatase: 170, alanineAminotransferase: 22, aspartateAminotransferase: 24, totalProteins: 7.2, albumin: 4.1, albuminGlobulinRatio: 1.3 },
   },
   {
-    name: 'Metabolic',
-    description: 'Elevated metabolic markers',
-    values: { age: 58, gender: 'male', glucose: 142, bloodPressure: 152, bmi: 31.7, oxygenSaturation: 96, lengthOfStay: 2, cholesterol: 246, triglycerides: 231, stressLevel: 7, sleepHours: 6, smoking: 1, alcohol: 1 },
+    name: 'Elevated markers',
+    description: 'Synthetic elevated bilirubin and enzymes',
+    values: { age: 52, gender: 'male', totalBilirubin: 3.4, directBilirubin: 1.7, alkalinePhosphatase: 315, alanineAminotransferase: 84, aspartateAminotransferase: 112, totalProteins: 6.1, albumin: 2.8, albuminGlobulinRatio: 0.8 },
   },
   {
-    name: 'Stress test',
-    description: 'High-range synthetic inputs',
-    values: { age: 72, gender: 'male', glucose: 238, bloodPressure: 186, bmi: 34.8, oxygenSaturation: 89, lengthOfStay: 6, cholesterol: 285, triglycerides: 360, stressLevel: 10, sleepHours: 4, smoking: 1, alcohol: 1 },
+    name: 'High markers',
+    description: 'Synthetic high-range laboratory profile',
+    values: { age: 64, gender: 'male', totalBilirubin: 12.5, directBilirubin: 6.4, alkalinePhosphatase: 620, alanineAminotransferase: 240, aspartateAminotransferase: 315, totalProteins: 5.4, albumin: 2.1, albuminGlobulinRatio: 0.6 },
   },
 ];
 
-const XGBOOST_ADDED_FIELDS: Array<{
-  key: 'stressLevel' | 'sleepHours';
-  label: string;
-  unit: string;
-  minimum: number;
-  maximum: number;
-  step: number;
-}> = [
-  { key: 'stressLevel', label: 'Stress level', unit: 'dataset score', minimum: -5, maximum: 20, step: 0.1 },
-  { key: 'sleepHours', label: 'Sleep duration', unit: 'hours', minimum: 0, maximum: 24, step: 0.1 },
-];
-
-const FIELD_CONFIG: Array<{
-  key: Exclude<keyof ModelInput, 'gender'>;
-  label: string;
-  unit: string;
-  minimum: number;
-  maximum: number;
-  step?: number;
-}> = [
-  { key: 'age', label: 'Age', unit: 'years', minimum: 0, maximum: 120 },
-  { key: 'glucose', label: 'Glucose', unit: 'mg/dL', minimum: 20, maximum: 700 },
-  { key: 'bloodPressure', label: 'Systolic blood pressure', unit: 'mmHg', minimum: 50, maximum: 260 },
-  { key: 'bmi', label: 'Body mass index', unit: 'kg/m²', minimum: 10, maximum: 80, step: 0.1 },
-  { key: 'oxygenSaturation', label: 'Oxygen saturation', unit: '%', minimum: 50, maximum: 100 },
-  { key: 'lengthOfStay', label: 'Length of stay', unit: 'days', minimum: 0, maximum: 365 },
-  { key: 'cholesterol', label: 'Total cholesterol', unit: 'mg/dL', minimum: 50, maximum: 600 },
-  { key: 'triglycerides', label: 'Triglycerides', unit: 'mg/dL', minimum: 20, maximum: 1500 },
+const LIVER_FIELDS: Array<{ key: Exclude<keyof LiverInput, 'gender'>; label: string; unit: string; minimum: number; maximum: number; step?: number }> = [
+  { key: 'age', label: 'Age', unit: 'years', minimum: 1, maximum: 120 },
+  { key: 'totalBilirubin', label: 'Total bilirubin', unit: 'mg/dL', minimum: 0, maximum: 100, step: 0.1 },
+  { key: 'directBilirubin', label: 'Direct bilirubin', unit: 'mg/dL', minimum: 0, maximum: 50, step: 0.1 },
+  { key: 'alkalinePhosphatase', label: 'Alkaline phosphatase', unit: 'U/L', minimum: 1, maximum: 5000 },
+  { key: 'alanineAminotransferase', label: 'ALT', unit: 'U/L', minimum: 0, maximum: 5000 },
+  { key: 'aspartateAminotransferase', label: 'AST', unit: 'U/L', minimum: 0, maximum: 6000 },
+  { key: 'totalProteins', label: 'Total proteins', unit: 'g/dL', minimum: 0.1, maximum: 15, step: 0.1 },
+  { key: 'albumin', label: 'Albumin', unit: 'g/dL', minimum: 0.1, maximum: 10, step: 0.1 },
+  { key: 'albuminGlobulinRatio', label: 'Albumin/globulin ratio', unit: 'ratio', minimum: 0.05, maximum: 5, step: 0.01 },
 ];
 
 export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit }) => {
-  const [form, setForm] = useState<ModelInput>(SAMPLE_PROFILES[0].values);
-  const [algorithm, setAlgorithm] = useState<'gnb' | 'xgboost'>('gnb');
+  const [liverForm, setLiverForm] = useState<LiverInput>(LIVER_PROFILES[0].values);
   const [connection, setConnection] = useState<'checking' | 'online' | 'offline'>('checking');
   const [result, setResult] = useState<PredictionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -122,13 +115,10 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
     setError(null);
 
     try {
-      const { stressLevel, sleepHours, smoking, alcohol, ...gnbInputs } = form;
       const response = await fetch('/api/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(algorithm === 'xgboost'
-          ? { model: 'xgboost-healthcare-risk', ...form }
-          : { model: 'gaussian-naive-bayes', ...gnbInputs }),
+        body: JSON.stringify({ model: 'xgboost-liver-ilpd', ...liverForm }),
       });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || 'Prediction request failed.');
@@ -156,7 +146,7 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
                 <FlaskConical className="w-4 h-4" /> Independent validation workspace
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold mt-1">ML Model Testing Dashboard</h1>
-              <p className="text-white/65 text-sm mt-1">Compare local Gaussian Naive Bayes and XGBoost inference.</p>
+              <p className="text-white/65 text-sm mt-1">Test the locally hosted ILPD liver XGBoost model.</p>
             </div>
           </div>
           <button type="button" onClick={checkConnection} className="self-start sm:self-auto flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold cursor-pointer hover:bg-white/10">
@@ -184,17 +174,14 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
             </div>
 
             <div className="p-5 sm:p-6">
-              <label className="block text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide mb-6">
-                Algorithm
-                <select value={algorithm} onChange={event => { setAlgorithm(event.target.value as 'gnb' | 'xgboost'); setResult(null); setError(null); }} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C]">
-                  <option value="gnb">Gaussian Naive Bayes — multi-condition</option>
-                  <option value="xgboost">XGBoost — multi-condition ensemble</option>
-                </select>
-              </label>
+              <div className="mb-6 rounded-xl border border-[#D4D8D5] bg-[#F7F8F7] px-3.5 py-3">
+                <div className="text-[11px] font-bold text-[#6F6D68] uppercase tracking-wide">Active model</div>
+                <div className="mt-1 text-sm font-semibold">XGBoost — ILPD liver disease screening</div>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                {SAMPLE_PROFILES.map(profile => (
-                  <button key={profile.name} type="button" onClick={() => { setForm(profile.values); setResult(null); setError(null); }} className="text-left border border-[#D4D8D5] rounded-xl p-3 hover:border-[#D08856] hover:bg-[#FAF2EB] transition-colors cursor-pointer">
+                {LIVER_PROFILES.map(profile => (
+                  <button key={profile.name} type="button" onClick={() => { setLiverForm(profile.values); setResult(null); setError(null); }} className="text-left border border-[#D4D8D5] rounded-xl p-3 hover:border-[#D08856] hover:bg-[#FAF2EB] transition-colors cursor-pointer">
                     <span className="block text-[13px] font-bold">{profile.name}</span>
                     <span className="block text-[11px] text-[#6F6D68] mt-0.5">{profile.description}</span>
                   </button>
@@ -204,41 +191,16 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide">
                   Gender
-                  <select value={form.gender} onChange={event => setForm(current => ({ ...current, gender: event.target.value as Gender }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C] focus:outline-none focus:ring-2 focus:ring-[#D08856]/40">
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
-                    <option value="other">Other / unspecified</option>
+                  <select value={liverForm.gender} onChange={event => setLiverForm(current => ({ ...current, gender: event.target.value as 'female' | 'male' }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C] focus:outline-none focus:ring-2 focus:ring-[#D08856]/40">
+                    <option value="female">Female</option><option value="male">Male</option>
                   </select>
                 </label>
-
-                {FIELD_CONFIG.map(field => (
+                {LIVER_FIELDS.map(field => (
                   <label key={field.key} className="text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide">
                     {field.label} <span className="normal-case font-normal">({field.unit})</span>
-                    <input type="number" required min={field.minimum} max={field.maximum} step={field.step || 1} value={form[field.key]} onChange={event => setForm(current => ({ ...current, [field.key]: Number(event.target.value) }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C] focus:outline-none focus:ring-2 focus:ring-[#D08856]/40" />
+                    <input type="number" required min={field.minimum} max={field.maximum} step={field.step || 1} value={liverForm[field.key]} onChange={event => setLiverForm(current => ({ ...current, [field.key]: Number(event.target.value) }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C] focus:outline-none focus:ring-2 focus:ring-[#D08856]/40" />
                   </label>
                 ))}
-
-                {algorithm === 'xgboost' && XGBOOST_ADDED_FIELDS.map(field => (
-                  <label key={field.key} className="text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide">
-                    {field.label} <span className="normal-case font-normal">({field.unit})</span>
-                    <input type="number" required min={field.minimum} max={field.maximum} step={field.step} value={form[field.key]} onChange={event => setForm(current => ({ ...current, [field.key]: Number(event.target.value) }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C] focus:outline-none focus:ring-2 focus:ring-[#D08856]/40" />
-                  </label>
-                ))}
-
-                {algorithm === 'xgboost' && <>
-                  <label className="text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide">
-                    Smoking
-                    <select value={form.smoking} onChange={event => setForm(current => ({ ...current, smoking: Number(event.target.value) as 0 | 1 }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C]">
-                      <option value={0}>No</option><option value={1}>Yes</option>
-                    </select>
-                  </label>
-                  <label className="text-[12px] font-bold text-[#6F6D68] uppercase tracking-wide">
-                    Alcohol use
-                    <select value={form.alcohol} onChange={event => setForm(current => ({ ...current, alcohol: Number(event.target.value) as 0 | 1 }))} className="mt-1.5 w-full bg-[#F7F8F7] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-sm text-[#41403C]">
-                      <option value={0}>No</option><option value={1}>Yes</option>
-                    </select>
-                  </label>
-                </>}
               </div>
 
               <button type="submit" disabled={submitting || connection === 'offline'} className="mt-6 w-full rounded-xl bg-[#41403C] hover:bg-[#2F2E2B] disabled:opacity-50 disabled:cursor-not-allowed text-white py-3.5 px-4 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer transition-colors">
@@ -272,17 +234,24 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
                   </div>
 
                   <div className="space-y-4">
-                    {result.scores.filter(item => item.name.toLowerCase() !== 'healthy').map((item, index) => (
+                    {result.scores.filter(item => item.name === 'Liver disease label').map(item => (
                       <div key={item.name}>
                         <div className="flex justify-between gap-4 text-sm mb-1.5">
-                          <span className={index === 0 ? 'font-bold' : 'font-medium'}>{item.name}</span>
+                          <span className="font-bold">{item.name}</span>
                           <span className="font-mono font-bold">{item.score}%</span>
                         </div>
                         <div className="h-2.5 bg-[#EDEFEE] rounded-full overflow-hidden">
-                          <div className={`h-full rounded-full ${index === 0 ? 'bg-[#D08856]' : 'bg-[#8D918E]'}`} style={{ width: `${item.score}%` }} />
+                          <div className="h-full rounded-full bg-[#D08856]" style={{ width: `${item.score}%` }} />
                         </div>
                       </div>
                     ))}
+                  </div>
+
+                  <div className={`mt-5 rounded-xl border px-4 py-3 ${result.prediction === 'Liver disease label' ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-emerald-300 bg-emerald-50 text-emerald-800'}`}>
+                    <div className="text-sm font-bold">
+                      {result.prediction === 'Liver disease label' ? 'Liver disease possible' : 'Liver disease unlikely'}
+                    </div>
+                    <div className="mt-1 text-[11px] opacity-80">Screening result only — clinical assessment is required for diagnosis.</div>
                   </div>
 
                   {result.model.metrics && <div className="mt-4 rounded-xl bg-[#F7F8F7] border border-[#D4D8D5] p-4">
@@ -291,6 +260,40 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
                       <span>Accuracy <strong>{(result.model.metrics.accuracy * 100).toFixed(1)}%</strong></span>
                     </div>
                   </div>}
+
+                  <div className="mt-5 rounded-2xl border border-[#D4D8D5] bg-white overflow-hidden">
+                    <div className="px-4 py-3 border-b border-[#D4D8D5]">
+                      <h3 className="text-sm font-bold">Why did the model make this prediction?</h3>
+                      <p className="mt-1 text-[11px] text-[#6F6D68]">Top patient-specific TreeSHAP contributors, ordered by influence.</p>
+                    </div>
+                    {result.explanation.status === 'available' ? (
+                      <div className="p-4 space-y-3">
+                        {result.explanation.contributors.map((item, index, items) => {
+                          const maximum = Math.max(...items.map(contributor => Math.abs(contributor.shapValue)), 0.000001);
+                          const towardRisk = item.direction === 'increases_prediction';
+                          return (
+                            <div key={item.feature}>
+                              <div className="flex items-start justify-between gap-3 text-xs">
+                                <div>
+                                  <span className="font-bold">{item.displayName}</span>
+                                  <span className="ml-2 font-mono text-[#6F6D68]">{String(item.value)}</span>
+                                </div>
+                                <span className={towardRisk ? 'text-[#A65B27]' : 'text-emerald-700'}>
+                                  {towardRisk ? '↑ toward liver-risk label' : '↓ away from liver-risk label'}
+                                </span>
+                              </div>
+                              <div className="mt-1.5 h-1.5 bg-[#EDEFEE] rounded-full overflow-hidden">
+                                <div className={`h-full rounded-full ${towardRisk ? 'bg-[#D08856]' : 'bg-emerald-500'}`} style={{ width: `${Math.max(4, Math.abs(item.shapValue) / maximum * 100)}%` }} />
+                              </div>
+                            </div>
+                          );
+                        })}
+                        <p className="pt-1 text-[10px] leading-relaxed text-[#6F6D68]">Contributions are relative effects on raw model log-odds—not percentage changes, medical causes, or proof of diagnosis.</p>
+                      </div>
+                    ) : (
+                      <p className="p-4 text-xs text-[#6F6D68]">The prediction succeeded, but its SHAP explanation is temporarily unavailable.</p>
+                    )}
+                  </div>
 
                   <div className="mt-5 rounded-2xl border border-[#EACAB2] bg-[#FAF2EB] overflow-hidden">
                     <div className="px-4 py-3 border-b border-[#EACAB2] flex items-center justify-between gap-3">
@@ -303,7 +306,7 @@ export const ModelTestingDashboard: React.FC<{ onExit: () => void }> = ({ onExit
                     <p className="px-4 py-4 text-[13px] leading-relaxed text-[#6F4A31]">{result.aiTranscript}</p>
                     <div className="px-4 pb-3 text-[10px] text-[#8A6A53]">
                       {result.aiTranscriptStatus === 'generated'
-                        ? 'Generated by OpenAI from de-identified inputs and model scores.'
+                        ? 'Generated by OpenAI from de-identified inputs, model scores, and TreeSHAP factors.'
                         : 'OpenAI generation is not currently active.'}
                     </div>
                   </div>
