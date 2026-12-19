@@ -49,38 +49,38 @@ export const DrugTestingResultsView: React.FC<DrugTestingResultsViewProps> = ({
   const cautionCount = patientDrugResults.filter(d => d.overallReaction === 'caution').length;
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-[1280px] mx-auto pb-12 animate-in fade-in duration-200 font-['Roboto',sans-serif]">
+    <div className="flex flex-col gap-8 w-full max-w-[1280px] mx-auto pb-12 animate-in fade-in duration-200 font-[var(--font-sans)]">
       {/* Top Header Card */}
-      <div className="bg-white border border-[#D4D8D5] rounded-2xl p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#FAF2EB] border border-[#EACAB2] flex items-center justify-center text-[#D08856] shrink-0 shadow-2xs">
+          <div className="w-12 h-12 rounded-2xl bg-[var(--color-background)] border border-[var(--color-status-amber)] flex items-center justify-center text-[var(--color-accent)] shrink-0 shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
             <span className="material-symbols-outlined text-[28px]">biotech</span>
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-bold text-[#41403C]">
+              <h1 className="text-2xl font-bold text-[var(--color-text)]">
                 Pharmacogenomic Drug Testing Results
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FAF2EB] text-[#A65B27] border border-[#EACAB2]">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-status-amber)]">
                 CPIC &amp; FDA Validated
               </span>
             </div>
-            <p className="text-sm text-[#6F6D68] mt-1">
-              Individualized drug efficacy, genetic clearance profiling, and positive vs. negative adverse reaction analytics for <strong className="text-[#41403C]">{patient.name}</strong> ({patient.id}).
+            <p className="text-sm text-[var(--color-text-muted)] mt-1">
+              Individualized drug efficacy, genetic clearance profiling, and positive vs. negative adverse reaction analytics for <strong className="text-[var(--color-text)]">{patient.name}</strong> ({patient.id}).
             </p>
           </div>
         </div>
 
         {/* Doctor vs Patient View Switcher */}
-        <div className="flex items-center gap-2 bg-[#EDEFEE] p-1 rounded-xl border border-[#D4D8D5] self-start md:self-center shrink-0">
+        <div className="flex items-center gap-2 bg-[var(--color-surface)] p-1 rounded-2xl border border-[var(--color-border)] self-start md:self-center shrink-0">
           {isDoctor ? (
-            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#41403C] text-white shadow-xs flex items-center gap-1.5">
-              <Stethoscope className="w-3.5 h-3.5 text-[#D08856]" />
+            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-text)] text-white shadow-2xs flex items-center gap-1.5">
+              <Stethoscope className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Doctor View</span>
             </div>
           ) : (
-            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#41403C] text-white shadow-xs flex items-center gap-1.5">
-              <User className="w-3.5 h-3.5 text-[#D08856]" />
+            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--color-text)] text-white shadow-2xs flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[var(--color-accent)]" />
               <span>Patient View</span>
             </div>
           )}
