@@ -25,12 +25,11 @@ export const DrugTestingResultsView: React.FC<DrugTestingResultsViewProps> = ({
   onOrderTest,
 }) => {
   const isDoctor = currentUser?.role === 'doctor';
-  const [viewMode, setViewMode] = useState<'auto' | 'doctor' | 'patient'>('auto');
   const [statusFilter, setStatusFilter] = useState<'all' | 'positive' | 'negative' | 'caution'>('all');
   const [selectedDrugId, setSelectedDrugId] = useState<string>('dt-atorvastatin');
   const [testedSearchQuery, setTestedSearchQuery] = useState('');
 
-  const effectiveMode = viewMode === 'auto' ? (isDoctor ? 'doctor' : 'patient') : viewMode;
+  const effectiveMode = isDoctor ? 'doctor' : 'patient';
 
   const patientDrugResults = SAMPLE_DRUG_TEST_RESULTS[patient.id] || SAMPLE_DRUG_TEST_RESULTS['#882-XJ'];
 
@@ -74,28 +73,17 @@ export const DrugTestingResultsView: React.FC<DrugTestingResultsViewProps> = ({
 
         {/* Doctor vs Patient View Switcher */}
         <div className="flex items-center gap-2 bg-[#EDEFEE] p-1 rounded-xl border border-[#D4D8D5] self-start md:self-center shrink-0">
-          <button
-            onClick={() => setViewMode('doctor')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-              effectiveMode === 'doctor'
-                ? 'bg-[#41403C] text-white shadow-xs'
-                : 'text-[#6F6D68] hover:text-[#41403C]'
-            }`}
-          >
-            <Stethoscope className="w-3.5 h-3.5 text-[#D08856]" />
-            <span>Doctor View</span>
-          </button>
-          <button
-            onClick={() => setViewMode('patient')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-              effectiveMode === 'patient'
-                ? 'bg-[#41403C] text-white shadow-xs'
-                : 'text-[#6F6D68] hover:text-[#41403C]'
-            }`}
-          >
-            <User className="w-3.5 h-3.5 text-[#D08856]" />
-            <span>Patient View</span>
-          </button>
+          {isDoctor ? (
+            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#41403C] text-white shadow-xs flex items-center gap-1.5">
+              <Stethoscope className="w-3.5 h-3.5 text-[#D08856]" />
+              <span>Doctor View</span>
+            </div>
+          ) : (
+            <div className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#41403C] text-white shadow-xs flex items-center gap-1.5">
+              <User className="w-3.5 h-3.5 text-[#D08856]" />
+              <span>Patient View</span>
+            </div>
+          )}
         </div>
       </div>
 

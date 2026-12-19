@@ -2,7 +2,7 @@ import React from 'react';
 import { PatientData, ConditionId } from '../types';
 import { CONDITIONS_DATA } from '../data/clinicalData';
 import { computeRiskForCondition } from '../utils/riskCalculator';
-import { Printer, Download, ArrowLeft } from 'lucide-react';
+import { Printer, FileDown, ArrowLeft } from 'lucide-react';
 
 interface PatientReportPrintViewProps {
   patient: PatientData;
@@ -22,14 +22,8 @@ export const PatientReportPrintView: React.FC<PatientReportPrintViewProps> = ({
     window.print();
   };
 
-  const handleDownloadJson = () => {
-    const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ patient, calculated, conditionInfo }, null, 2));
-    const downloadAnchor = document.createElement('a');
-    downloadAnchor.setAttribute('href', dataStr);
-    downloadAnchor.setAttribute('download', `BioPulse_Report_${patient.id.replace('#', '')}_${conditionId}.json`);
-    document.body.appendChild(downloadAnchor);
-    downloadAnchor.click();
-    downloadAnchor.remove();
+  const handleSaveAsPdf = () => {
+    window.print();
   };
 
   return (
@@ -46,18 +40,18 @@ export const PatientReportPrintView: React.FC<PatientReportPrintViewProps> = ({
 
         <div className="flex items-center gap-3">
           <button
-            onClick={handleDownloadJson}
+            onClick={handlePrint}
             className="flex items-center gap-2 px-3.5 py-2 bg-white border border-[#D4D8D5] text-[#41403C] rounded-xl text-[13px] font-medium hover:bg-[#EDEFEE] transition-colors shadow-2xs cursor-pointer"
           >
-            <Download className="w-4 h-4 text-[#D08856]" />
-            Export Raw JSON
+            <Printer className="w-4 h-4 text-[#D08856]" />
+            Print
           </button>
           <button
-            onClick={handlePrint}
+            onClick={handleSaveAsPdf}
             className="flex items-center gap-2 px-4 py-2 bg-[#41403C] text-white rounded-xl text-[13px] font-bold hover:bg-[#2F2E2B] transition-colors shadow-2xs cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-[#D08856]" />
-            Print Report / Save PDF
+            <FileDown className="w-4 h-4 text-[#D08856]" />
+            Save as PDF
           </button>
         </div>
       </div>

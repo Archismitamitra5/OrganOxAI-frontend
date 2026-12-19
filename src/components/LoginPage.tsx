@@ -10,16 +10,14 @@ import {
   Lock, 
   CheckCircle2, 
   Hospital, 
-  Sparkles,
-  FlaskConical
+  Sparkles
 } from 'lucide-react';
 
 interface LoginPageProps {
   onLogin: (user: AuthUser, selectedPatient?: PatientData) => void;
-  onOpenModelTesting: () => void;
 }
 
-export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onOpenModelTesting }) => {
+export const LoginPage: React.FC<LoginPageProps> = ({ onLogin }) => {
   const [selectedRole, setSelectedRole] = useState<UserRole>('doctor');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -92,7 +90,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onOpenModelTestin
           </div>
           <div>
             <div className="text-lg font-bold tracking-tight text-[#41403C] flex items-center gap-2">
-              BioPulse Genomics™
+              OrganoX™
               <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FAF2EB] text-[#A65B27] border border-[#EACAB2]">
                 v4.2 PRO
               </span>
@@ -114,7 +112,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onOpenModelTestin
         <div className="w-full max-w-4xl bg-white border border-[#D4D8D5] rounded-2xl shadow-sm overflow-hidden flex flex-col">
           
           {/* Portal Selector Category Tabs */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#D4D8D5] bg-[#EDEFEE]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-[#D4D8D5] bg-[#EDEFEE]">
             <button
               type="button"
               onClick={() => setSelectedRole('doctor')}
@@ -165,23 +163,6 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, onOpenModelTestin
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={onOpenModelTesting}
-              className="py-4 px-4 sm:px-6 flex items-center justify-center gap-3 transition-all relative cursor-pointer text-[#6F6D68] hover:text-[#41403C] hover:bg-white"
-            >
-              <div className="p-2 rounded-xl bg-[#D4D8D5] text-[#41403C]">
-                <FlaskConical className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <span className="block text-sm sm:text-base font-bold leading-tight text-[#41403C]">
-                  ML Model Testing
-                </span>
-                <span className="text-[11px] font-normal text-[#6F6D68] block">
-                  Predictions &amp; AI Interpretation
-                </span>
-              </div>
-            </button>
           </div>
 
           {/* Portal Content Area */}

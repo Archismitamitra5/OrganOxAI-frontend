@@ -171,7 +171,7 @@ export default function App() {
   if (!currentUser) {
     return (
       <Routes>
-        <Route path="/" element={<LoginPage onLogin={handleLogin} onOpenModelTesting={() => navigate('/model-testing')} />} />
+        <Route path="/" element={<LoginPage onLogin={handleLogin} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     );
@@ -223,6 +223,7 @@ export default function App() {
             onReferral={() => setIsReferralOpen(true)}
             onOpenHelp={() => setInfoModalType('help')}
             onOpenPrivacy={() => setInfoModalType('privacy')}
+            onOpenModelTesting={() => navigate('/model-testing')}
             currentUser={currentUser}
             onLogout={handleLogout}
           />
@@ -332,7 +333,7 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<LoginPage onLogin={handleLogin} onOpenModelTesting={() => navigate('/model-testing')} />} />
+      <Route path="/" element={<LoginPage onLogin={handleLogin} />} />
 
       {Object.values(TAB_PATHS).map(path => (
         <React.Fragment key={path}>

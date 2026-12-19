@@ -42,17 +42,6 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
   return (
     <div className="flex flex-col gap-6 w-full max-w-[1280px] mx-auto pb-12 animate-in fade-in duration-200 font-['Roboto',sans-serif]">
-      {/* Top Clinical Notification Banner */}
-      <div className="bg-white border border-[#D4D8D5] rounded-2xl p-4 flex items-start gap-3.5 shadow-2xs">
-        <div className="w-8 h-8 rounded-lg bg-[#FAF2EB] text-[#D08856] flex items-center justify-center shrink-0 mt-0.5 border border-[#EACAB2]">
-          <span className="material-symbols-outlined text-[18px]">info</span>
-        </div>
-        <div className="flex-1 text-[13px] text-[#41403C] leading-relaxed">
-          <strong className="font-bold text-[#41403C]">Genomic &amp; Pharmacogenomic Precision Summary:</strong> Synthesized from 1,240,000+ polygenic loci, real-time metabolic biomarkers, and drug metabolism assays.
-          {currentUser?.role === 'patient' && ' Review your personal health score below and explore the dedicated tabs on the left for deeper genetic insights and positive vs. negative medication reactions.'}
-        </div>
-      </div>
-
       {/* Header with Condition Switcher */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#D4D8D5] pb-4">
         <div>
