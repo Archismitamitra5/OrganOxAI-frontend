@@ -19,6 +19,7 @@ interface SidebarProps {
   onReferral?: () => void;
   onOpenHelp: () => void;
   onOpenPrivacy: () => void;
+  onOpenModelTesting?: () => void;
   currentUser?: AuthUser | null;
   onLogout?: () => void;
 }
@@ -33,6 +34,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onReferral,
   onOpenHelp,
   onOpenPrivacy,
+  onOpenModelTesting,
   currentUser,
   onLogout,
 }) => {
@@ -181,6 +183,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span>Modifiable Factors</span>
           </div>
         </button>
+
+        {isDoctor && onOpenModelTesting && (
+          <button
+            onClick={onOpenModelTesting}
+            className="flex items-center gap-2.5 px-3 py-2 rounded-lg transition-all text-left cursor-pointer text-[#6F6D68] hover:bg-[#EDEFEE] hover:text-[#41403C]"
+          >
+            <span className="material-symbols-outlined text-[18px]">model_training</span>
+            <span>Risk Assessment</span>
+          </button>
+        )}
 
         {/* 4. Prevention Matrix */}
         <button

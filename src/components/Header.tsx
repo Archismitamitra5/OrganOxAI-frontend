@@ -41,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div className="flex flex-col">
               <span className="text-[17px] sm:text-[18px] font-bold text-[#41403C] tracking-tight leading-none group-hover:text-[#AA210F] transition-colors">
-                BioPulse Diagnostics
+                OrganoX
               </span>
               <span className="text-[10px] font-medium text-[#6F6D68] tracking-wide mt-0.5">
                 {isDoctor ? 'Clinician Decision Core' : 'Patient Genomics Portal'}
@@ -49,59 +49,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </button>
 
-          {/* Quick Tab Links for Top Bar */}
-          <nav className="hidden lg:flex items-center gap-1 text-[13px]">
-            <button
-              onClick={() => setActiveTab('overview')}
-              className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
-                activeTab === 'overview'
-                  ? 'text-[#41403C] bg-[#EDEFEE] font-bold border border-[#D4D8D5]'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-[#EDEFEE]'
-              }`}
-            >
-              Overview
-            </button>
-            <button
-              onClick={() => setActiveTab('genetic')}
-              className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
-                activeTab === 'genetic'
-                  ? 'text-[#41403C] bg-[#EDEFEE] font-bold border border-[#D4D8D5]'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-[#EDEFEE]'
-              }`}
-            >
-              Genetic Risk
-            </button>
-            <button
-              onClick={() => setActiveTab('modifiable')}
-              className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
-                activeTab === 'modifiable'
-                  ? 'text-[#41403C] bg-[#EDEFEE] font-bold border border-[#D4D8D5]'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-[#EDEFEE]'
-              }`}
-            >
-              Modifiable
-            </button>
-            <button
-              onClick={() => setActiveTab('prevention')}
-              className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
-                activeTab === 'prevention'
-                  ? 'text-[#41403C] bg-[#EDEFEE] font-bold border border-[#D4D8D5]'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-[#EDEFEE]'
-              }`}
-            >
-              Prevention
-            </button>
-            <button
-              onClick={() => setActiveTab('drug-testing')}
-              className={`px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer ${
-                activeTab === 'drug-testing'
-                  ? 'text-[#41403C] bg-[#EDEFEE] font-bold border border-[#D4D8D5]'
-                  : 'text-[#6F6D68] hover:text-[#41403C] hover:bg-[#EDEFEE]'
-              }`}
-            >
-              Drug Testing Results
-            </button>
-          </nav>
         </div>
 
         {/* Right Section: Condition Selector, Notifications, User Avatar & Role Badge */}
