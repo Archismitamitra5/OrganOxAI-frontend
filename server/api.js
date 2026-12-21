@@ -120,20 +120,16 @@ export function createApiRouter({ enableAi = true } = {}) {
       const features = encodeLiverInput(request.body);
       const prediction = predictLiverXgboost(request.body);
       const explanation = await liverShapService.explain(features, 5);
-      if (explanation.status === 'available') {
-        const javascriptScore = prediction.scores.find(item => item.name === 'Liver disease label')?.score / 100;
-        if (Math.abs(explanation.modelScore - javascriptScore) > 0.011) {
-          console.error('SHAP native-model score differs from the JavaScript model score.');
-          explanation.status = 'unavailable';
-          explanation.error = 'Model consistency check failed.';
-          explanation.contributors = [];
-        }
+      const javascriptScore = prediction.scores.find(item => item.name === 'Liver disease label')?.score / 100;
+      if (Math.abs(explanation.modelScore - javascriptScore) > 0.011) {
+        throw new Error('SHAP explanation failed: model consistency check failed.');
       }
       const transcript = await createAiTranscript(prediction, request.body, explanation, enableAi);
       response.set('Cache-Control', 'no-store').json({ ...prediction, explanation, ...transcript });
     } catch (error) {
-      response.status(400).json({
-        error: error instanceof Error ? error.message : 'Unable to calculate scores.',
+      const message = error instanceof Error ? error.message : 'Unable to calculate scores.';
+      response.status(message.startsWith('SHAP explanation failed') ? 503 : 400).json({
+        error: message,
       });
     }
   });

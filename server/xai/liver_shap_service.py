@@ -18,6 +18,7 @@ EXPLAINER = shap.TreeExplainer(
     feature_perturbation="tree_path_dependent",
     model_output="raw",
 )
+print(json.dumps({"type": "ready"}), flush=True)
 
 LABELS = {
     "age": "Age",
