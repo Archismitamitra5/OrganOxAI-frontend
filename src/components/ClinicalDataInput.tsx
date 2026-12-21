@@ -81,13 +81,13 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
   const previewRisk = computeRiskForCondition(formData, 'cad');
 
   return (
-    <div className="max-w-3xl mx-auto w-full flex flex-col gap-6 pb-16 font-['Roboto',sans-serif]">
+    <div className="max-w-3xl mx-auto w-full flex flex-col gap-8 pb-16 font-[var(--font-sans)]">
       {/* Title & Subtitle */}
       <div>
-        <h1 className="text-[24px] md:text-[32px] font-bold text-[#41403C] tracking-tight">
+        <h1 className="text-[24px] md:text-[32px] font-bold text-[var(--color-text)] tracking-tight">
           {activeMode === 'patient' ? 'Health Data Input' : 'Clinical Data Entry'}
         </h1>
-        <p className="text-[15px] text-[#6F6D68] mt-1">
+        <p className="text-[15px] text-[var(--color-text-muted)] mt-1">
           {activeMode === 'patient'
             ? 'Update primary health metrics to recalculate risk models.'
             : 'Enter physician-verified biomarkers, diagnostic codings, and genomic panels.'}
@@ -95,14 +95,14 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
       </div>
 
       {/* Mode Switcher Tabs */}
-      <div className="bg-[#EDEFEE] p-1 rounded-xl flex w-full max-w-md border border-[#D4D8D5] shadow-2xs">
+      <div className="bg-[var(--color-surface)] p-1 rounded-2xl flex w-full max-w-md border border-[var(--color-border)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
         <button
           type="button"
           onClick={() => setActiveMode('patient')}
           className={`flex-1 py-2 px-4 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
             activeMode === 'patient'
-              ? 'bg-white text-[#41403C] font-semibold shadow-2xs border border-[#D4D8D5]'
-              : 'text-[#6F6D68] hover:text-[#41403C]'
+              ? 'bg-[var(--color-text)] text-white font-semibold shadow-2xs'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
           Patient Data
@@ -112,8 +112,8 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
           onClick={() => setActiveMode('clinician')}
           className={`flex-1 py-2 px-4 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
             activeMode === 'clinician'
-              ? 'bg-white text-[#41403C] font-semibold shadow-2xs border border-[#D4D8D5]'
-              : 'text-[#6F6D68] hover:text-[#41403C]'
+              ? 'bg-[var(--color-text)] text-white font-semibold shadow-2xs'
+              : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'
           }`}
         >
           Clinician Overrides
@@ -121,15 +121,15 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
       </div>
 
       {/* Live Impact Preview Chip */}
-      <div className="flex items-center justify-between p-3.5 bg-white rounded-2xl border border-[#D4D8D5] shadow-xs">
+      <div className="flex items-center justify-between p-3.5 bg-[var(--color-surface)] rounded-2xl border border-[var(--color-border)] shadow-[0_4px_16px_rgba(63,59,55,0.04)]">
         <div className="flex items-center gap-2.5">
-          <span className="material-symbols-outlined text-[#D08856] text-[20px]">sync</span>
+          <span className="material-symbols-outlined text-[var(--color-accent)] text-[20px]">sync</span>
           <div>
-            <span className="text-[13px] font-semibold text-[#41403C]">Real-time Risk Modeling</span>
-            <p className="text-[11px] text-[#6F6D68]">Calculated composite adapts instantly to edits below.</p>
+            <span className="text-[13px] font-semibold text-[var(--color-text)]">Real-time Risk Modeling</span>
+            <p className="text-[11px] text-[var(--color-text-muted)]">Calculated composite adapts instantly to edits below.</p>
           </div>
         </div>
-        <div className={`px-3 py-1 rounded-full text-[12px] font-bold border ${previewRisk.badgeBg} ${previewRisk.badgeBorder} ${previewRisk.badgeText}`}>
+        <div className={`px-3 py-1 rounded-full text-[12px] font-bold border bg-[var(--color-surface)] text-[var(--color-text)] ${previewRisk.riskLevel === 'HIGH' ? 'border-[var(--color-status-red)]' : previewRisk.riskLevel === 'ELEVATED' ? 'border-[var(--color-status-amber)]' : 'border-[var(--color-status-teal)]'}`}>
           CAD Risk: {previewRisk.riskLevel} ({previewRisk.scorePercent}%)
         </div>
       </div>
@@ -140,8 +140,8 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
           /* ================= PATIENT DATA MODE ================= */
           <div className="flex flex-col gap-5">
             {/* Biometrics Card */}
-            <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col gap-4">
-              <h2 className="text-[18px] font-bold text-[#41403C] border-b border-[#D4D8D5] pb-2">
+            <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col gap-4">
+              <h2 className="text-[18px] font-bold text-[var(--color-text)] border-b border-[var(--color-border)] pb-2">
                 Biometrics
               </h2>
 
@@ -159,7 +159,7 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
                       setHeightCm(val);
                       handleBmiRecalc(val, weightKg);
                     }}
-                    className="w-full bg-[#EDEFEE] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-[14px] text-[#41403C] focus:outline-none focus:border-[#41403C] focus:ring-1 focus:ring-[#41403C]"
+                    className="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-[14px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
                     placeholder="178"
                   />
                 </div>
@@ -177,7 +177,7 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
                       setWeightKg(val);
                       handleBmiRecalc(heightCm, val);
                     }}
-                    className="w-full bg-[#EDEFEE] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-[14px] text-[#41403C] focus:outline-none focus:border-[#41403C] focus:ring-1 focus:ring-[#41403C]"
+                    className="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-[14px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
                     placeholder="90"
                   />
                 </div>
@@ -206,8 +206,8 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
             </div>
 
             {/* Lifestyle Factors Card */}
-            <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col gap-4">
-              <h2 className="text-[18px] font-bold text-[#41403C] border-b border-[#D4D8D5] pb-2">
+            <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col gap-4">
+              <h2 className="text-[18px] font-bold text-[var(--color-text)] border-b border-[var(--color-border)] pb-2">
                 Lifestyle Factors
               </h2>
 
@@ -250,7 +250,7 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
                   name="activity"
                   value={formData.activityLevel}
                   onChange={(e) => setFormData({ ...formData, activityLevel: e.target.value as any })}
-                  className="w-full bg-[#EDEFEE] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-[14px] text-[#41403C] focus:outline-none focus:border-[#41403C] focus:ring-1 focus:ring-[#41403C]"
+                    className="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-[14px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
                 >
                   <option value="sedentary">Sedentary (&lt; 150 mins/week)</option>
                   <option value="moderate">Moderate (150-300 mins/week)</option>
@@ -260,8 +260,8 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
             </div>
 
             {/* Family History Card */}
-            <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col gap-4">
-              <h2 className="text-[18px] font-bold text-[#41403C] border-b border-[#D4D8D5] pb-2">
+            <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col gap-4">
+              <h2 className="text-[18px] font-bold text-[var(--color-text)] border-b border-[var(--color-border)] pb-2">
                 Family History (First-Degree Relatives)
               </h2>
 
@@ -339,14 +339,14 @@ export const ClinicalDataInput: React.FC<ClinicalDataInputProps> = ({
                     familyHistory: { ...formData.familyHistory, earlyOnsetNotes: e.target.value }
                   })}
                   placeholder="e.g. Maternal side < 50; Father MI at 45"
-                  className="w-full bg-[#EDEFEE] border border-[#D4D8D5] rounded-xl px-3.5 py-2.5 text-[14px] text-[#41403C] focus:outline-none focus:border-[#41403C] focus:ring-1 focus:ring-[#41403C]"
+                    className="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-3.5 py-2.5 text-[14px] text-[var(--color-text)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-2 focus:ring-[var(--color-accent)]/40"
                 />
               </div>
             </div>
           </div>
         ) : (
           /* ================= CLINICIAN OVERRIDES MODE ================= */
-          <div className="bg-white border border-[#D4D8D5] rounded-2xl p-5 md:p-6 shadow-xs flex flex-col gap-5">
+          <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-5 md:p-6 shadow-[0_4px_16px_rgba(63,59,55,0.06)] flex flex-col gap-5">
             {/* Clinical Diagnoses with tag manager */}
             <div className="flex flex-col gap-2">
               <label className="text-[12px] font-bold text-[#6F6D68] uppercase" htmlFor="diagnoses">
