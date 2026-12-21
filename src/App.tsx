@@ -297,7 +297,7 @@ export default function App() {
       )}
 
       {activeTab !== 'reports' && (
-        <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+        <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} currentUser={currentUser} />
       )}
 
       <OrderTestModal
