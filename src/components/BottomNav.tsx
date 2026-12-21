@@ -23,6 +23,19 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, setActiveTab })
           <span className="text-[10px] tracking-tight mt-0.5">Overview</span>
         </button>
 
+        {/* Risk Assessment */}
+        <button
+          onClick={() => { window.location.href = '/model-testing'; }}
+          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer ${
+            window.location.pathname === '/model-testing'
+              ? 'bg-[#EDEFEE] text-[#41403C] font-bold shadow-2xs border border-[#D4D8D5]'
+              : 'text-[#6F6D68] hover:text-[#41403C]'
+          }`}
+        >
+          <span className="material-symbols-outlined text-[20px]">assessment</span>
+          <span className="text-[10px] tracking-tight mt-0.5">Risk Assessment</span>
+        </button>
+
         {/* Genetic Risk */}
         <button
           onClick={() => setActiveTab('genetic')}
